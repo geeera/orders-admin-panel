@@ -1,0 +1,21 @@
+:host { display: flex; flex-direction: column; min-height: 100vh; }
+.top { padding: 14px clamp(16px, 3vw, 36px) 20px; background: var(--ink); color: var(--panel); }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin-bottom: 30px; }
+nav strong { font-size: 24px; font-weight: 700; letter-spacing: -.04em; }
+.tag { margin-right: auto; color: var(--steel); font-size: 15px; }
+main { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 14px clamp(16px, 3vw, 36px) 18px; }
+.work { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 12px; }
+.work > * { height: max(440px, calc(100vh - 400px)); }
+.notice { position: fixed; right: 24px; bottom: 24px; z-index: 5; max-width: calc(100vw - 32px); }
+.notice div { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 18px; border-radius: 14px; background: var(--ink); color: var(--panel); box-shadow: 0 12px 40px rgb(0 0 0 / .3); }
+.notice .error { background: var(--alert); }
+.notice button { background: rgb(255 255 255 / .16); color: inherit; }
+.rise { animation: rise .25s ease-out; }
+@keyframes rise { from { transform: translateY(20px); opacity: 0; } }
+app-bulk-actions { position: sticky; bottom: 14px; z-index: 2; margin-right: auto; }
+app-bulk-actions:empty { display: none; }
+@media (max-width: 900px) {
+  .work { grid-template-columns: minmax(0, 1fr); }
+  app-order-details { height: auto !important; }
+  .notice { inset-inline: 16px; bottom: 16px; }
+}

@@ -1,0 +1,21 @@
+@import '@fontsource-variable/geist';
+
+:root {
+  color-scheme: light;
+  --ground: #e4e5e2;
+  --panel: #ffffff;
+  --ink: #121312;
+  --ink-soft: #5d605c;
+  --steel: #a9aca6;
+  --signal: #ffdf1b;
+  --alert: #c4230c;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.45 'Geist Variable', system-ui, sans-serif; overflow-x: clip; }
+button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; color: var(--ink); font: inherit; font-weight: 550; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid #3d7bff; outline-offset: 2px; }
+.segments { display: flex; padding: 3px; border-radius: 12px; background: #2b2d2a; }
+.segment { min-height: 40px; background: none; color: inherit; font-weight: 500; }
+.segment[aria-pressed='true'] { background: var(--panel); color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition: none !important; } }

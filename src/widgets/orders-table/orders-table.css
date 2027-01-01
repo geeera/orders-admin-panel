@@ -1,0 +1,32 @@
+:host { position: relative; display: flex; flex-direction: column; border-radius: 16px; background: var(--panel); overflow: hidden; }
+cdk-virtual-scroll-viewport { flex: 1; outline-offset: -3px; }
+.row { display: grid; grid-template-columns: 44px 74px 122px minmax(0, 1fr) 96px 112px; align-items: center; height: 48px; padding-right: 16px; border-bottom: 1px solid var(--ground); font-variant-numeric: tabular-nums; cursor: pointer; }
+.row > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row:not(.head):hover { background: #f6f6f4; }
+.row.active { background: #fff7bf; }
+.row.pending { opacity: .55; }
+.head { height: 46px; cursor: default; color: var(--ink-soft); font-size: 15px; }
+.head button { min-height: 44px; padding: 0; background: none; color: inherit; font-weight: 400; text-align: left; }
+.check { display: grid; place-items: center; height: 100%; cursor: pointer; }
+input { width: 18px; height: 18px; accent-color: var(--ink); cursor: pointer; }
+.id, .createdAt { color: var(--ink-soft); }
+.customer { color: var(--ink-soft); }
+.customer b { color: var(--ink); font-weight: 550; margin-right: 6px; }
+.row .total { text-align: right; }
+.status { padding-left: 18px; }
+em { font-style: normal; font-size: 15px; }
+em::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; border: 2px solid var(--ink); }
+.new::before { background: var(--signal); }
+.packing::before { background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); }
+.shipped::before, .delivered::before { background: var(--ink); }
+.delivered { color: var(--ink-soft); }
+.delivered::before { border-color: var(--steel); background: var(--steel); }
+.refunded, .cancelled { color: var(--alert); }
+.refunded::before, .cancelled::before { border-color: var(--alert); }
+.empty { position: absolute; inset: 46px 0 0; z-index: 1; display: grid; place-content: center; justify-items: center; }
+.empty button { background: var(--signal); }
+@media (max-width: 700px) {
+  .row { grid-template-columns: 40px minmax(0, 1fr) 84px 104px; padding-right: 10px; }
+  .id, .createdAt { display: none; }
+  .status { padding-left: 12px; }
+}
